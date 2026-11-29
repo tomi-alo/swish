@@ -43,16 +43,23 @@ Read it at the start of every session and keep progress there, not here.
   the "auth" step, replace Basic with JWT (or OAuth2 via e.g. Cognito) to learn it.
   - Gotcha: a request carrying WRONG Basic credentials gets 401 even on a public GET
     (the login filter runs before the rules). Postman: use "No Auth" for public requests.
-- **Deployment plan:** build locally with Docker Compose first. Live on AWS by Dec 6, 2026;
-  everything done by Dec 20, 2026.
-  - EC2 (1 GB) runs two containers: Swish (`mem_limit: 450m`, `-XX:MaxRAMPercentage=75`,
-    Tomcat threads ~50, Hikari pool ~5) and Redis (`mem_limit: 64m`, `maxmemory 48mb`,
-    `allkeys-lru`). Add a 1–2 GB swap file; tune with `docker stats`.
-  - Postgres on RDS (`db.t4g.micro`, single-AZ), not public; port 5432 open only to the
-    EC2 security group. Swish itself is public.
-  - Add Swagger UI (springdoc-openapi) so people can try the API.
+- **Hosting (live since 2026-11-22):** us-east-2. EC2 t4g.micro (ARM) runs `docker-compose.prod.yml`
+  (Caddy + Swish + Redis; no Postgres; Swish's 8080 not published). Swish `mem_limit: 450m`,
+  `-XX:MaxRAMPercentage=65`, Tomcat threads 50, Hikari pool 5. Redis `mem_limit: 64m`, `maxmemory 48mb`,
+  `allkeys-lru`. Caddy `mem_limit: 64m`. 2 GB swap. RDS Postgres 17 `db.t4g.micro`, Single-AZ, private (5432 only from the EC2 group).
+  Cheapest possible is a standing rule.
+- **HTTPS/gateway:** Caddy reverse proxy with automatic Let's Encrypt on a free DuckDNS name (instead of API
+  Gateway/nginx). Own domain later. Never `docker compose down -v` on the server (deletes Caddy's certificates).
+- **CI/CD:** GitHub Actions; every push runs `./mvnw -B verify`; on `main` an ARM image goes to GHCR
+  `ghcr.io/tomi-alo/swish` (public), tagged commit SHA + `latest`. CD (planned, option A): Actions-only SSH key
+  runs `deploy.sh`, deploying the exact commit SHA, not `latest`.
+- **Cache:** Redis cache-aside on findById (`@Cacheable`), `@CachePut` on update, `@CacheEvict` on delete,
+  10 min TTL; falls back to the DB if Redis is down; Redis not in health. Values use JDK serialization for now
+  (switch to JSON is a task).
+- **Logging:** `docker logs` with size caps + restart policy; free EC2 status alarm planned. CloudWatch logs later.
+- **Docs:** `docs/ARCHITECTURE.md` + `docs/DECISIONS.md` feed the quiz system. Keep them updated with every change.
 
 ## Not decided yet (don't treat as settled)
-- Logging + alarms (SLF4J/Logback basics covered; CloudWatch not decided)
-- Gateway: AWS API Gateway vs an nginx container
-- Custom domain vs the default AWS URL
+- Auth upgrade: JWT vs OAuth2 (Cognito)
+- Custom domain (replacing DuckDNS)
+- Rate limiting
