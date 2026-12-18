@@ -40,3 +40,10 @@ jobs:
           tags: |
             ghcr.io/tomi-alo/swish:${{ github.sha }}
             ghcr.io/tomi-alo/swish:latest
+  
+  deploy:
+    needs: image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:  # the list of things this job does, top to bottom
+      - run: echo "deploy"  # placeholder: just prints a word; SSH comes next
