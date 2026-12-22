@@ -4,21 +4,13 @@ Swish is a REST API for logging basketball shots: how many you took and made, by
 
 **Try it:** [Swagger UI](https://swish-alooa.duckdns.org/swagger-ui.html) · [all shots](https://swish-alooa.duckdns.org/swish/api/v1/shots). Reading is public; creating, updating and deleting need a login.
 
-## What works today
+## Features
 
 - Create, read, update and delete shot records, with input validation and one error shape for every failure.
 - Each response includes the shooting percentage and an assessment for that shot type.
 - Redis caches lookups by id, and the database is used if Redis is down.
 - HTTPS through Caddy, on AWS EC2 with a private RDS Postgres database.
 - GitHub Actions runs the tests on every push; on `main` it publishes an ARM Docker image.
-
-## What doesn't yet
-
-- Deploys are not automatic: `deploy.sh` is run by hand on the server.
-- There is one shared login, not user accounts.
-- No web or mobile front end.
-- Listing shots has no filtering or pagination.
-- No rate limiting.
 
 ## Run it
 
