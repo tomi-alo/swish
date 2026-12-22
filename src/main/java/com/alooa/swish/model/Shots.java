@@ -9,7 +9,7 @@ import java.time.Instant;
 @Table(name = "shots")
 public class Shots {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // automatically starts at 1 and auto increments per shots log
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)

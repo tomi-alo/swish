@@ -24,7 +24,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldNotThrowExceptionForValidShots() {
-        // Test case for creating a valid Shots object
         assertDoesNotThrow(() -> {
             validShots.checkIfValid();
         });
@@ -32,7 +31,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldNotThrowExceptionForPerfectShots() {
-        // Test case for creating a valid Shots object with perfect shooting percentage
         assertDoesNotThrow(() -> {
             perfectShots.checkIfValid();
         });
@@ -40,7 +38,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldThrowExceptionZeroShotsTaken() {
-        // Test case for creating an invalid Shots object with zero shots taken
         assertThrows(InvalidShotsException.class, () -> {
             zeroShotsTaken.checkIfValid();
         });
@@ -48,7 +45,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldThrowExceptionNegativeShotsTaken() {
-        // Test case for creating an invalid Shots object with negative shots taken
         assertThrows(InvalidShotsException.class, () -> {
             negativeShotsTaken.checkIfValid();
         });
@@ -56,7 +52,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldThrowExceptionNegativeShotsMade() {
-        // Test case for creating an invalid Shots object with negative shots made
         assertThrows(InvalidShotsException.class, () -> {
             negativeShotsMade.checkIfValid();
         });
@@ -64,7 +59,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldThrowExceptionShotsMadeGreaterThanShotsTaken() {
-        // Test case for creating an invalid Shots object with shots made greater than shots taken
         assertThrows(InvalidShotsException.class, () -> {
             madeGreaterThanTaken.checkIfValid();
         });
@@ -72,7 +66,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldUpdateValidShotsObjectCorrectly() {
-        // Test case for updating a Shots object with valid values
         validShots.setShotsTaken(15);
         validShots.setShotsMade(10);
         assertEquals(15, validShots.getShotsTaken());
@@ -82,7 +75,6 @@ class ShotsModelTest {
 
     @Test
     void modelShouldThrowExceptionWhenUpdatingShotsToInvalidValues() {
-        // Test case for updating a Shots object with shots made greater than shots taken
         assertThrows(InvalidShotsException.class, () -> {
             validShots.setShotsTaken(5);
             validShots.setShotsMade(10);

@@ -9,7 +9,6 @@ import org.springframework.cache.interceptor.CacheErrorHandler;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Turns on Spring's cache annotations (@Cacheable, @CacheEvict).
  * If Redis is down, cache errors are logged and the request falls through
  * to the database instead of failing (graceful degradation).
  */

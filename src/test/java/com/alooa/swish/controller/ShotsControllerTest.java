@@ -42,7 +42,6 @@ class ShotsControllerTest {
 
     private static final String BASE_URL = "/swish/api/v1/shots";
 
-    // A valid request body, written as raw JSON like Postman would send it.
     private static final String VALID_BODY = """
             {
               "category": "MIDDY",
@@ -53,7 +52,6 @@ class ShotsControllerTest {
             }
             """;
 
-    // What the fake service hands back.
     private final ShotsResponse shotResponse = new ShotsResponse(1L, Category.MIDDY, Location.LEFT_WING,
             10, 7, new BigDecimal("70.00"), "Good", "No notes", null);
 
@@ -62,8 +60,6 @@ class ShotsControllerTest {
 
     @MockitoBean
     private ShotsService shotsService;
-
-    // ---------- GET ----------
 
     @Test
     void getShotByIdShouldReturnShot() throws Exception {
@@ -101,8 +97,6 @@ class ShotsControllerTest {
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.message").value("Shots with id 999 not found"));
     }
-
-    // ---------- POST ----------
 
     @Test
     void createShotShouldReturn201WithLocation() throws Exception {
@@ -176,8 +170,6 @@ class ShotsControllerTest {
                 .andExpect(status().isUnsupportedMediaType());
     }
 
-    // ---------- PATCH ----------
-
     @Test
     void updateShotShouldReturn200() throws Exception {
         when(shotsService.updateShots(eq(1L), any(UpdateShotsRequest.class))).thenReturn(shotResponse);
@@ -203,8 +195,6 @@ class ShotsControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("Shots made cannot be greater than shots taken"));
     }
-
-    // ---------- DELETE ----------
 
     @Test
     void deleteShotShouldReturn204() throws Exception {

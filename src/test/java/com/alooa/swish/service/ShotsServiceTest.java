@@ -101,10 +101,8 @@ class ShotsServiceTest {
         when(shotsRepository.save(any(Shots.class))).thenAnswer(invocation -> invocation.getArgument(0));
         UpdateShotsRequest request = new UpdateShotsRequest("DUNK", "RIGHT_WING", null, null, null, null);
 
-        // Act
         ShotsResponse response = shotsService.updateShots(1L, request);
 
-        // Assert: fields in the request changed
         assertEquals(Category.DUNK, response.category());
         assertEquals(Location.RIGHT_WING, response.location());
         // Assert: null fields were left alone
@@ -127,7 +125,6 @@ class ShotsServiceTest {
         when(shotsRepository.findById(1L)).thenReturn(Optional.of(shots1));
         UpdateShotsRequest request = new UpdateShotsRequest(null, null, 5, 10, null, null);
 
-        // Act & Assert
         InvalidShotsException ex = assertThrows(InvalidShotsException.class, () -> shotsService.updateShots(1L, request));
         assertEquals("Shots made cannot be greater than shots taken", ex.getMessage());
         verify(shotsRepository, never()).save(any(Shots.class));
